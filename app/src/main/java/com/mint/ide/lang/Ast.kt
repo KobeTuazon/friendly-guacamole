@@ -1,0 +1,23 @@
+package com.mint.ide.lang
+
+sealed class Expr(val line: Int)
+class Literal(line: Int, val value: Any) : Expr(line)
+class Variable(line: Int, val name: String) : Expr(line)
+class Template(line: Int, val parts: List<Expr>) : Expr(line)
+class ListExpr(line: Int, val items: List<Expr>) : Expr(line)
+class Unary(line: Int, val op: String, val value: Expr) : Expr(line)
+class Binary(line: Int, val op: String, val left: Expr, val right: Expr) : Expr(line)
+class Call(line: Int, val name: String, val args: List<Expr>) : Expr(line)
+class Index(line: Int, val list: Expr, val index: Expr) : Expr(line)
+
+sealed class Stmt(val line: Int)
+class Declare(line: Int, val name: String, val value: Expr) : Stmt(line)
+class Assign(line: Int, val name: String, val op: String, val value: Expr) : Stmt(line)
+class Evaluate(line: Int, val value: Expr) : Stmt(line)
+class If(line: Int, val condition: Expr, val then: List<Stmt>, val otherwise: List<Stmt>) : Stmt(line)
+class While(line: Int, val condition: Expr, val body: List<Stmt>) : Stmt(line)
+class For(line: Int, val name: String, val list: Expr, val body: List<Stmt>) : Stmt(line)
+class Function(line: Int, val name: String, val params: List<String>, val body: List<Stmt>) : Stmt(line)
+class Return(line: Int, val value: Expr?) : Stmt(line)
+class Break(line: Int) : Stmt(line)
+class Continue(line: Int) : Stmt(line)

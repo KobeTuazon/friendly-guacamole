@@ -11,5 +11,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "MyFeed"
+rootProject.name = "MintIDE"
 include(":app")
